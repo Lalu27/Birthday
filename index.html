@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sayang ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary-blue: #A2C2E8; 
+    --light-blue: #EBF3FC;
+    --accent-blue: #5B8FB9;
+    --deep-blue: #224B75;
+    --card-bg: rgba(255, 255, 255, 0.45); 
+    --ink: #1E293B;
+    --text-dark: #334155;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #E6EFFD 0%, #B8D4F4 50%, #90B9E5 100%);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ─── BACKGROUND FOTO COLLAGE ── */
+  .photo-bg-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.75; 
+  }
+
+  .bg-photo {
+    position: absolute;
+    width: clamp(70px, 10vw, 110px); 
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border: 5px solid #fff; 
+    box-shadow: 0 8px 20px rgba(34, 75, 117, 0.12);
+    border-radius: 4px;
+    animation: fadeUp 1s ease-out both, floatAround 14s ease-in-out infinite alternate;
+  }
+
+  .screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 1.5rem;
+  }
+  .screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+  }
+
+  /* ─── TITLE SCREEN GLASS CONTAINER ── */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.45); 
+    backdrop-filter: blur(20px) saturate(140%); 
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 3.5rem 2.5rem;
+    border-radius: 32px;
+    box-shadow: 0 25px 50px rgba(34, 75, 117, 0.08);
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 15;
+  }
+
+  .game-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 1.5rem;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(144, 185, 229, 0.15);
+  }
+
+  .title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7.5vw, 4.2rem);
+    font-weight: 700;
+    color: var(--deep-blue);
+    line-height: 1.15;
+  }
+  .title-main span {
+    color: var(--accent-blue);
+    display: block;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .title-sub {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    opacity: 0.8;
+    margin-top: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  .pixel-hearts {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin: 2rem 0;
+  }
+  .ph {
+    width: 10px; height: 10px;
+    background: var(--accent-blue);
+    clip-path: polygon(25% 0%, 75% 0%, 100% 25%, 100% 50%, 50% 100%, 0% 50%, 0% 25%);
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+  .ph:nth-child(2) { animation-delay: 0.2s; background: rgba(255,255,255,0.8); }
+  .ph:nth-child(3) { animation-delay: 0.4s; background: var(--primary-blue); }
+  .ph:nth-child(4) { animation-delay: 0.6s; background: rgba(255,255,255,0.8); }
+  .ph:nth-child(5) { animation-delay: 0.8s; }
+
+  .start-btn {
+    margin-top: 1rem;
+    padding: 1.1rem 3rem;
+    border: none;
+    background: linear-gradient(135deg, var(--accent-blue) 0%, #4A7A9F 100%);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(91, 143, 185, 0.35);
+    transition: all 0.3s ease;
+  }
+  .start-btn:hover { 
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(91, 143, 185, 0.45);
+    filter: brightness(1.05);
+  }
+  .start-btn:active { transform: translateY(1px); }
+
+  .start-hint {
+    font-size: 0.75rem;
+    color: var(--text-dark);
+    opacity: 0.5;
+    margin-top: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── MUSIC PLAYER ── */
+  #music-player {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(15px);
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem 0.5rem 0.5rem;
+    box-shadow: 0 10px 30px rgba(34, 75, 117, 0.1);
+    animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  #music-player.visible { display: flex; }
+
+  .music-icon {
+    width: 38px; height: 38px;
+    background: var(--accent-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 10px rgba(91, 143, 185, 0.3);
+  }
+  .music-icon:hover { transform: scale(1.05); }
+
+  .music-info { display: flex; flex-direction: column; margin-right: 0.5rem; }
+  .music-title {
+    font-size: 0.75rem;
+    color: var(--deep-blue);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .music-artist {
+    font-size: 0.65rem;
+    color: #64748B;
+    margin-top: 1px;
+  }
+
+  .music-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 14px;
+  }
+  .bar {
+    width: 2.5px;
+    background: var(--accent-blue);
+    border-radius: 2px;
+    animation: barDance 0.8s ease-in-out infinite;
+  }
+  .bar:nth-child(1) { height: 6px;  animation-delay: 0s; }
+  .bar:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+  .bar:nth-child(3) { height: 8px;  animation-delay: 0.3s; }
+  .bar:nth-child(4) { height: 14px; animation-delay: 0.45s; }
+  .bar:nth-child(5) { height: 5px;  animation-delay: 0.6s; }
+  .music-bars.paused .bar { animation-play-state: paused; height: 4px; }
+
+  /* ─── MESSAGE SCREEN ── */
+  #msg-screen {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 3rem 1rem;
+    justify-content: flex-start;
+  }
+
+  .msg-inner {
+    max-width: 600px;
+    margin: auto;
+    padding: 3.5rem 3rem;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 32px;
+    box-shadow: 0 30px 60px rgba(34, 75, 117, 0.12);
+    border: 1px solid rgba(255,255,255,0.6);
+    backdrop-filter: blur(20px); 
+  }
+
+  .msg-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.2s forwards;
+  }
+
+  .msg-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 700;
+    color: var(--deep-blue);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.4s forwards;
+  }
+  .msg-title em { color: var(--accent-blue); font-style: italic; font-weight: 500; }
+
+  .msg-divider {
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--primary-blue));
+    border-radius: 10px;
+    margin: 1.8rem 0;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.6s forwards;
+  }
+
+  .msg-body { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .msg-para {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--text-dark);
+    opacity: 0;
+    font-weight: 400;
+  }
+  .msg-para.highlight {
+    background: rgba(162, 194, 232, 0.25);
+    border-left: 4px solid var(--accent-blue);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 16px 16px 0;
+    font-weight: 500;
+    color: var(--deep-blue);
+  }
+
+  .msg-close {
+    margin-top: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--accent-blue);
+    opacity: 0;
+    text-align: center;
+    line-height: 1.6;
+  }
+  .heart-closer {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+    opacity: 0;
+    color: var(--accent-blue);
+  }
+
+  .petal-float {
+    position: fixed;
+    top: -40px;
+    animation: petalFall linear infinite;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0.7;
+  }
+
+  /* ─── KEYFRAMES ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; }
+  }
+
+  @keyframes floatAround {
+    0% { transform: translate(0, 0) rotate(var(--base-rotation)); }
+    33% { transform: translate(var(--mx-1), var(--my-1)) rotate(calc(var(--base-rotation) + 2deg)); }
+    66% { transform: translate(var(--mx-2), var(--my-2)) rotate(calc(var(--base-rotation) - 2deg)); }
+    100% { transform: translate(var(--mx-3), var(--my-3)) rotate(calc(var(--base-rotation) + 1deg)); }
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.2); }
+  }
+  @keyframes petalFall {
+    0%   { transform: translateX(0) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateX(100px) rotate(360deg); opacity: 0; top: 110vh; }
+  }
+  @keyframes barDance {
+    0%, 100% { transform: scaleY(1); }
+    50%       { transform: scaleY(0.2); }
+  }
+
+  @media (max-width: 480px) {
+    .glass-card { padding: 2.5rem 1.5rem; border-radius: 24px; }
+    .msg-inner { padding: 2.2rem 1.5rem; border-radius: 24px; }
+    .msg-para  { font-size: 0.9rem; line-height: 1.75; }
+    #music-player { bottom: 1.2rem; right: 1.2rem; padding: 0.4rem 1rem 0.4rem 0.4rem; }
+    .bg-photo { width: clamp(52px, 12vw, 70px); border-width: 3px; } 
+  }
+</style>
+</head>
+<body>
+
+<div class="photo-bg-container" id="photoContainer"></div>
+
+<audio id="bg-music" loop>
+  <source src="EdSheeran.mp3" type="audio/mpeg">
+  Browsermu tidak mendukung pemutar musik ini.
+</audio>
+
+<div id="music-player">
+  <div class="music-icon" onclick="toggleMusic()" id="music-btn">🎵</div>
+  <div class="music-info">
+    <span class="music-title">Thinking Out Loud</span>
+    <span class="music-artist">Ed Sheeran</span>
+  </div>
+  <div class="music-bars paused" id="music-bars">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="screen" id="title-screen">
+  <div class="glass-card">
+    <p class="game-badge">✦ A Special Message ✦</p>
+    <h1 class="title-main">
+      Happy<br><span>Birthday</span>
+    </h1>
+    <p class="title-sub">Sebuah pesan kecil, dari hati yang besar</p>
+    <div class="pixel-hearts">
+      <div class="ph"></div><div class="ph"></div><div class="ph"></div>
+      <div class="ph"></div><div class="ph"></div>
+    </div>
+    <button class="start-btn" onclick="openMessage()">▶ &nbsp; Buka Pesannya</button>
+    <p class="start-hint">— khusus buat kamu —</p>
+  </div>
+</div>
+
+<div class="screen hidden" id="msg-screen">
+  <div class="msg-inner">
+    <p class="msg-eyebrow">untuk kamu yang istimewa</p>
+    <h2 class="msg-title">Happy birthday, <em>sayang</em> 💙</h2>
+    <div class="msg-divider"></div>
+    <div class="msg-body">
+      <p class="msg-para" style="animation: fadeUp 0.7s ease 0.8s forwards;">
+        Selamat ulang tahun buat kamu yang selalu punya tempat spesial di hidup aku. Makin bertambah umur, aku cuma mau doain yang terbaik buat kamu. Semoga kamu selalu sehat, bahagia, dimudahkan semua urusannya, dan bisa terus jadi versi terbaik dari diri kamu.
+      </p>
+      <p class="msg-para highlight" style="animation: fadeUp 0.7s ease 1s forwards;">
+        Aku tahu hubungan kita nggak selalu gampang. Kita sering berantem, sering beda pendapat, kadang sama-sama egois dan keras kepala. Kamu juga kadang suka overthinking, suka mikirin hal-hal yang sebenarnya nggak perlu kamu pikirin terlalu jauh, dan kadang susah dibilangin. Tapi aku tahu itu semua bagian dari kamu, dan aku tetap sayang sama kamu.
+      </p>
+      <p class="msg-para" style="animation: fadeUp 0.7s ease 1.2s forwards;">
+        Aku tau aku nggak selalu bisa ngerti kamu, dan aku juga pasti masih banyak salahnya. Tapi selama ini aku tetap milih buat jalanin semuanya sama kamu, karena buat aku kamu bukan cuma orang yang aku sayang, tapi juga orang yang aku perjuangin.
+      </p>
+      <p class="msg-para" style="animation: fadeUp 0.7s ease 1.4s forwards;">
+        Aku cuma berharap kamu bisa lebih percaya sama diri sendiri, jangan terlalu peduli sama omongan orang yang bikin kamu capek sendiri. Kamu punya nilai lebih yang mungkin kadang kamu sendiri nggak sadar.
+      </p>
+      <p class="msg-para highlight" style="animation: fadeUp 0.7s ease 1.6s forwards;">
+        Makasih ya udah nemenin aku selama ini, udah sabar sama aku, dan udah jadi bagian dari hari-hari aku. Semoga ke depannya kita bisa lebih baik lagi, lebih ngerti satu sama lain, dan nggak gampang kalah sama masalah kecil.
+      </p>
+      <p class="msg-close" style="animation: fadeUp 0.7s ease 1.8s forwards;">
+        Sekali lagi, selamat ulang tahun 💙<br>Aku sayang kamu, dan aku harap kamu selalu ingat itu.
+      </p>
+      <p class="heart-closer" style="animation: fadeUp 0.7s ease 2s forwards;">💙</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const photoFiles = [
+    'images/foto1.jpeg', 'images/foto2.jpeg', 'images/foto3.jpeg', 'images/foto4.jpeg',
+    'images/foto5.jpeg', 'images/foto6.jpeg', 'images/foto7.jpeg', 'images/foto8.jpeg',
+    'images/foto9.jpeg', 'images/foto10.jpeg', 'images/foto11.jpeg', 'images/foto12.jpeg',
+    'images/foto13.jpeg', 'images/foto14.jpeg', 'images/foto15.jpeg', 'images/foto16.jpeg',
+    'images/foto17.jpeg', 'images/foto18.jpeg', 'images/foto19.jpeg', 'images/foto20.jpeg',
+    'images/foto21.jpeg', 'images/foto22.jpeg', 'images/foto23.jpeg', 'images/foto24.jpeg',
+    'images/foto25.jpeg', 'images/foto26.jpeg', 'images/foto27.jpeg'
+  ];
+
+  const music = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('music-btn');
+  const musicBars = document.getElementById('music-bars');
+  const musicPlayer = document.getElementById('music-player');
+  let isPlaying = false;
+
+  function generatePhotoBackground() {
+    const container = document.getElementById('photoContainer');
+    
+    // Konfigurasi Grid Matrix Matematika
+    const gridRows = 5; 
+    const gridCols = 6; 
+    
+    let currentPhotoIndex = 0;
+
+    for (let r = 0; r < gridRows; r++) {
+      for (let c = 0; c < gridCols; c++) {
+        const img = document.createElement('img');
+        img.src = photoFiles[currentPhotoIndex % photoFiles.length];
+        img.classList.add('bg-photo');
+        currentPhotoIndex++;
+
+        // Hitung koordinat dasar berdasarkan grid posisi (dalam persen %)
+        const baseLeft = (c * (100 / gridCols));
+        const baseTop = (r * (100 / gridRows));
+
+        // Tambahkan "Offset Jitter" (Acak Terkontrol) agar sebaran foto tidak kaku seperti barisan tabel
+        // Foto digeser sedikit secara dinamis tanpa keluar dari batas petak gridnya sendiri
+        const jitterLeft = (Math.random() * 8) - 4; // Rentang -4% s/d +4%
+        const jitterTop = (Math.random() * 8) - 4;  // Rentang -4% s/d +4%
+
+        const finalLeft = Math.max(2, Math.min(90, baseLeft + jitterLeft));
+        const finalTop = Math.max(2, Math.min(88, baseTop + jitterTop));
+        const rotateRandom = (Math.random() * 24) - 12; 
+
+        // Set variabel transformasi pergerakan melayang lembut
+        img.style.setProperty('--base-rotation', `${rotateRandom}deg`);
+        img.style.setProperty('--mx-1', `${(Math.random() * 14) - 7}px`);
+        img.style.setProperty('--my-1', `${(Math.random() * 14) - 7}px`);
+        img.style.setProperty('--mx-2', `${(Math.random() * 14) - 7}px`);
+        img.style.setProperty('--my-2', `${(Math.random() * 14) - 7}px`);
+        img.style.setProperty('--mx-3', `${(Math.random() * 14) - 7}px`);
+        img.style.setProperty('--my-3', `${(Math.random() * 14) - 7}px`);
+
+        img.style.top = `${finalTop}%`;
+        img.style.left = `${finalLeft}%`;
+        
+        const floatDuration = (Math.random() * 6) + 10;
+        img.style.animation = `fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) ${Math.random() * 0.4}s both, floatAround ${floatDuration}s ease-in-out infinite alternate`;
+
+        container.appendChild(img);
+      }
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', generatePhotoBackground);
+
+  function toggleMusic() {
+    if (isPlaying) {
+      music.pause();
+      musicBtn.innerText = "❌"; 
+      musicBars.classList.add('paused');
+    } else {
+      music.play().catch(error => console.log("Izin audio browser diperlukan"));
+      musicBtn.innerText = "🎵"; 
+      musicBars.classList.remove('paused');
+    }
+    isPlaying = !isPlaying;
+  }
+
+  function openMessage() {
+    document.getElementById('title-screen').classList.add('hidden');
+    document.getElementById('msg-screen').classList.remove('hidden');
+    
+    musicPlayer.classList.add('visible');
+    
+    music.play().then(() => {
+      isPlaying = true;
+      musicBars.classList.remove('paused');
+    }).catch(error => {
+      console.log("Autoplay ditahan browser.");
+    });
+
+    createFloatingItems();
+  }
+
+  function createFloatingItems() {
+    setInterval(() => {
+      const item = document.createElement('div');
+      item.classList.add('petal-float');
+      
+      const decorations = ['🤍', '💙', '✨', '☁️', '❄️'];
+      item.innerHTML = decorations[Math.floor(Math.random() * decorations.length)];
+      
+      item.style.left = Math.random() * 100 + 'vw';
+      item.style.animationDuration = (Math.random() * 3 + 5) + 's'; 
+      item.style.fontSize = (Math.random() * 10 + 14) + 'px';
+      
+      document.body.appendChild(item);
+      
+      setTimeout(() => { item.remove(); }, 7000);
+    }, 450);
+  }
+</script>
+
+</body>
+</html>
